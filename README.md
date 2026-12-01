@@ -39,27 +39,55 @@ or tracking, and no search indexing.
   `<html>`; the inline SVG and `style.css` only reference those variables.
 - **Sky.** The sun rides one arc from sunrise (left horizon) to sunset (right). The moon rises at
   sunset and sets half an hour after sunrise, in its real phase for the date (never thinner than a
-  sliver). Windows switch on one by one as the evening darkens.
+  sliver). On short screens the arc stays low enough to pass under the text.
+- **The mountain is out.** On clear days Mount Rainier stands snow-capped and hazed on the far
+  horizon, left of the house (it lies south-south-east of Seattle). Its snow turns pink with
+  alpenglow just after sunset and just before sunrise; at night it is only a faint ghost, brighter the
+  more moon there is. On rain and snow days it is hidden.
 - **Phases** (labels and the fast-forward button): dawn from about an hour before sunrise, day,
   dusk from about 1½ hours before sunset to 2 hours after, then night. Fast-forward lands just after
   sunrise, at solar noon, early in dusk, and two hours into the night (or mid-night in June).
 
-## The porch light
+## The porch light, and the house going to bed
 
 A lantern by the front door is always lit. By day it glows gently; after dark it throws a pool of warm
 light over the porch and the start of the path, and on dry nights a few moths circle it.
+
+The windows light up one by one as the evening darkens. From 23:00 they go dark again, a few minutes
+apart in a fixed order (kitchen, living room, hall, attic, then the bedrooms, the last at 23:44), so
+only the porch light glows through the night. They come back on one by one from 05:30 to 06:30 on
+weekdays, 75 minutes later on weekends and on Jan 1, Jul 4, Thanksgiving and Dec 25, and go off again
+once it is light. On New Year's Eve the house stays up until about 00:45.
+The string lights run on a timer: from dusk until midnight (until 00:30 after New Year's Eve), and
+not in the morning.
 
 ## Seasons and holidays (by the Washington date)
 
 | When | What |
 | --- | --- |
-| Winter, Dec–Feb | the leafy trees turn muted; on snow days (see weather) snow lies on the roof, the porch hood and the chimney, and the ground is dusted |
+| Winter, Dec–Feb | the leafy trees stand bare; on snow days (see weather) snow lies on the roof, the porch hood and the chimney, and the ground is dusted |
 | Spring, Mar–May | cherry blossom on the round trees, and a few petals drifting down |
 | Summer, Jun–Aug | fireflies over the meadow on summer nights |
+| Late July → early September | the lawn dries out and browns (fully by Aug 10, green again by mid-September) |
 | Autumn, Sep 22–Nov | the round trees turn (gradually until mid-October), and leaves fall |
-| Day after Thanksgiving → Jan 6 | string lights along the gable and the side eave, glowing at dusk and at night (Thanksgiving = the 4th Thursday of November) |
+| October–April | smoke from the chimney: a thin wisp by day, thicker on cold nights and snow days; none in summer |
+| Feb 14 | a paper heart in the window right of the door |
+| Mar 17 | a shamrock in the same window |
 | Oct 15–31 | a pumpkin by the porch steps, a glowing jack-o'-lantern after dark |
+| Monday of Thanksgiving week → Nov 30 | corn stalks tied by the door, with gourds at their feet |
+| Day after Thanksgiving → Jan 6 | string lights along the gable and the side eave, and a wreath on the front door (Thanksgiving = the 4th Thursday of November) |
 | Jul 4, from 15 min after sunset to midnight; Dec 31 23:30 → Jan 1 00:30 | small fireworks over the hills, below the wordmark |
+
+## The night sky
+
+- **Meteor showers.** The Perseids on the nights of Aug 11–13 and the Geminids on the nights of
+  Dec 13–14 (a night belongs to the date it starts on): occasional shooting stars under the text and in
+  one corner of the sky, about twice as many after midnight, and none on wet nights.
+- **Full moon.** Around full moon the moon's halo grows and its light silvers the scene and dims the
+  stars.
+- **Aurora.** On about three clear winter nights a year (December–February), a seeded coin per date
+  (odds 0.08 per clear winter night) brings a soft green and pink aurora low over the hills, behind
+  them and well below the text.
 
 ## Weather: Seattle's odds, the same for everyone
 
@@ -77,8 +105,12 @@ light over the porch and the start of the path, and on dry nights a few moths ci
   probability *snow days ÷ wet days*, using the (provisional) normals for days with at least 0.1" of
   snowfall: Dec 1.5, Jan 1.4, Feb 1.2. That works out to about four snow days a winter.
 - **The look.** Wet days get an overcast sky (flatter, greyer, with misty distant hills), only a few
-  stars, a veiled sun or moon, and a couple of windows lit all day. Rain days add drizzle; snow days
-  add slow snowflakes and the snowy roof. Rain and snow fade out behind the text.
+  stars, a veiled sun or moon, and a couple of windows lit all day. Rain days add drizzle, puddles on
+  the path that hold the porch light and ripple with the rain, and an umbrella leaning by the door.
+  Snow days add slow snowflakes and the snowy roof. Rain and snow fade out behind the text.
+- **Lingering snow.** After a snow day, snow stays on the roof and lies in patches on the ground for
+  one more day, or two (half the time, seeded by the snow day's date). This is worked out from the
+  seeded weather of the days before, so nothing is fetched.
 
 ## Readable text
 
@@ -104,14 +136,20 @@ the root. `http.server` has no custom 404 handling, so open `/404.html` directly
 
 ## Testing parameters
 
-All three are optional and combine, e.g. `/?d=2026-12-31&t=23:45&w=snow`. Anything invalid is ignored.
+All are optional and combine, e.g. `/?d=2026-12-31&t=23:45&w=snow`. Anything invalid is ignored.
 
 | Parameter | Effect |
 | --- | --- |
 | `?t=19:30` | pins the Washington time, held there (24-hour `HH:MM`; `1930` and `7` also work) |
 | `?t=dawn` | named moments, computed from that day's sun: `dawn`, `sunrise`, `morning`, `day`/`noon`, `afternoon`, `sunset`, `dusk`, `evening`, `night`, `midnight` |
 | `?d=2026-07-04` | pins the Washington date (season, holidays, sun times, moon phase, weather); without `?t=` the clock keeps running |
-| `?w=clear`, `?w=rain`, `?w=snow` | overrides the day's weather (snow works in any month here) |
+| `?w=clear`, `?w=rain`, `?w=snow` | overrides the day's weather (snow works in any month here; lingering snow still comes from the seeded days before) |
+| `?aurora=1` | an aurora tonight (needs a clear night) |
+| `?meteors=1` | a meteor shower tonight (needs a dry night) |
+
+Some dates to try: `?d=2026-12-16&t=01:00` (lights out), `?d=2026-12-16&t=06:15` (a weekday
+morning), `?d=2027-01-24&t=12:00` (the clear day after a snow day), `?d=2026-08-13&t=01:30` (Perseids),
+`?d=2027-01-21&t=22:00` (a seeded aurora), `?d=2026-12-10&t=sunset` (alpenglow).
 
 ## Interactions
 
@@ -119,8 +157,8 @@ All three are optional and combine, e.g. `/?d=2026-12-31&t=23:45&w=snow`. Anythi
 - <kbd>←</kbd>/<kbd>→</kbd> step an hour; <kbd>Esc</kbd> or **Back to now** returns to the live
   (or pinned) time. Previews keep the date.
 - With `prefers-reduced-motion` set, nothing moves and time jumps instead of sweeping. Drizzle stays
-  as faint still streaks, snowflakes and fireflies hold still, falling petals and leaves are hidden,
-  and the moths and fireworks freeze.
+  as faint still streaks, snowflakes and fireflies hold still, falling petals and leaves, shooting
+  stars and puddle ripples are hidden, and the moths, fireworks and aurora freeze.
 
 ## Editing notes
 
@@ -129,8 +167,10 @@ All three are optional and combine, e.g. `/?d=2026-12-31&t=23:45&w=snow`. Anythi
   (a clear late-summer dusk) with the home-time line hidden.
 - **Scene markup** is inline in both `index.html` and `404.html` (`<div class="scene">`), so
   apply art changes to both. Seasonal pieces are always in the markup, hidden by CSS until
-  `scene.js` sets `data-season`, `data-weather`, `data-lights`, `data-pumpkin` or `data-moths` on
-  `<html>`. Particles (drizzle, snow, petals, leaves, fireflies, fireworks) are created by the script.
+  `scene.js` sets the switches on `<html>`: `data-season`, `data-weather`, `data-linger`,
+  `data-lights`, `data-pumpkin`, `data-harvest`, `data-heart`, `data-shamrock`, `data-moths` and
+  `data-smoke`. Particles (drizzle, snow, petals, leaves, fireflies, fireworks, shooting stars, the
+  aurora) are created by the script.
 - **Colours:** after editing `KEYS`/`ART`, refresh the no-JS block at the top of `style.css` with
   the values `scene.js` writes on `<html>` at `/?d=2026-09-10&t=19:41&w=clear` (DevTools shows them).
 - **Font:** the headings use [Fraunces](https://github.com/undercasetype/Fraunces) (SIL OFL 1.1,
