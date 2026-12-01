@@ -12,8 +12,9 @@ or tracking, and no search indexing.
   time-zone data falls back to the US rule: DST from the second Sunday of March to the first Sunday of
   November.) It re-renders every minute and whenever the tab becomes visible; the visitor's own time
   zone never matters.
-- **Home-time line.** Under the tagline, quietly: `7:42 pm · the 23rd of December`. Washington's time
-  and date, with no place name, refreshed on each minute and hidden without JavaScript.
+- **Home-time line.** Under the tagline, quietly: `7:42 pm | 23rd of December`. Washington's time
+  and date, with no place name, refreshed on each minute and hidden without JavaScript. The bar is a
+  thin, `aria-hidden` divider; screen readers hear "7:42 pm, 23rd of December".
 
 ## The sun: Seattle's real day, through the year
 
