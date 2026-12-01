@@ -1,6 +1,6 @@
 /* turner.haus
-   Every colour in the scene is a custom property. scene.js rewrites them for the visitor's local
-   time; the values in the first block are the no-JS default (dusk, 19:10). */
+   Every colour in the scene is a custom property. scene.js rewrites them for the time, season and
+   weather in Washington; the values in the first block are the no-JS default (a clear dusk, 19:41). */
 
 @font-face {
   font-family: "Fraunces Haus"; /* Fraunces (SIL OFL 1.1), subset to the glyphs used here: fonts/OFL.txt */
@@ -12,17 +12,21 @@
 
 :root {
   /* @defaults-start */
-  --sky0: #2a3972; --sky1: #5d5894; --sky2: #bb7a8f; --sky3: #f2a277; --far: #716a76; --far-tree: #606067;
-  --mid: #5d6454; --mid-tree: #485545; --near: #465c3a; --fore: #2b472c; --tuft: #213d25; --path: #9c7468;
-  --stone: #8d6f74; --wall: #7e2b22; --wall-dark: #581c17; --roof: #33273d; --roof-dark: #231a2c;
+  --sky0: #2a3972; --sky1: #5d5894; --sky2: #bb7b8f; --sky3: #f2a277; --far: #716a76; --far-tree: #606067;
+  --mid: #5d6454; --mid-tree: #485545; --near: #465c3a; --fore: #2b472c; --tuft: #213d25; --path: #9d7468;
+  --stone: #8e6f74; --wall: #7e2b22; --wall-dark: #581c17; --roof: #33273d; --roof-dark: #231a2c;
   --trim: #a78894; --door: #233e46; --door-dark: #172b31; --glass: #747692; --brick: #662720;
-  --brick-dark: #4d1b18; --trunk: #4b2c25; --leaf: #385337; --leaf-hi: #4a623f; --pine: #26433a;
-  --pine-dark: #1c352e; --bush: #355131; --bush-hi: #465f3d; --fence: #a68692; --smoke: #a1869d;
-  --curtain: #a37f7b; --flower: #ad4949; --box: #553026; --cloud: #c594a3; --cloud-shade: #c28b9c;
-  --cloud-o: .717; --glow: #ff9166; --glow-o: .678; --stars: .244; --l2: 1.000; --l0: 1.000; --l1: 1.000;
-  --l1b: 1.000; --l6: 1.000; --l3: 1.000; --l4: 1.000; --l5: .978; --cat: .000; --sun-p: 1.0128; --sun-o: .676;
-  --moon-p: .0145; --moon-o: 1.000; --sun: #ff8f57; --orb-p: .0145; --ink: #fff7ea; --ink-inv: #141b38;
-  --halo: rgb(8 12 32 / .35); --scrim: rgb(8 10 31 / 0.00); --dot: #ffc061; --dot-glow: rgb(255 176 74 / .55);
+  --brick-dark: #4d1b18; --trunk: #4b2c25; --leaf: #385337; --leaf-hi: #4a623f; --crown: #385337;
+  --crown-hi: #4a623f; --pine: #26433a; --pine-dark: #1c352e; --bush: #355131; --bush-hi: #465f3d;
+  --fence: #a68792; --smoke: #a1879d; --curtain: #a37f7b; --flower: #ae4949; --box: #553026; --bloom: #a55e7b;
+  --bloom-hi: #ad889e; --snow: #a68ca2; --iron: #231a2c; --pumpkin: #9e4619; --pumpkin-dark: #843416;
+  --stem: #433e20; --carve: #2b120a; --bulb-r: #94272a; --bulb-y: #9e672a; --bulb-g: #2b583d; --bulb-b: #2d4989;
+  --cloud: #c694a3; --cloud-shade: #c28b9c; --cloud-o: .717; --glow: #ff9166; --glow-o: .679; --stars: .243;
+  --l2: 1.000; --l1: 1.000; --l1b: 1.000; --l6: 1.000; --l3: 1.000; --l4: 1.000; --l5: .975; --porch: .996;
+  --lantern: 1.000; --xmas: 1.000; --jack: 1.000; --ff: .000; --fw: .310; --rain: #dbbdca; --sun-p: 1.0130;
+  --sun-o: .672; --moon-p: .0143; --moon-o: 1.000; --sun: #ff8f57; --orb-p: .0143; --ink: #fff7ea;
+  --ink-inv: #141b38; --halo: rgb(8 12 32 / .35); --scrim: rgb(8 10 31 / 0.00); --dot: #ffc061;
+  --dot-glow: rgb(255 176 74 / .55);
   /* @defaults-end */
 
   /* geometry: the landscape artwork is 700×900 units and --s is pixels per unit. Phones see at
@@ -154,6 +158,7 @@ body {
   overflow: visible;
 }
 .shade { position: absolute; inset: auto 0 0; height: max(16%, 90px); background: linear-gradient(rgb(6 10 24 / 0), rgb(6 10 24 / .5)); }
+[data-weather="snow"] .shade { height: max(20%, 120px); background: linear-gradient(rgb(6 10 24 / 0), rgb(6 10 24 / .74)); } /* the footer on snowy ground */
 
 /* artwork colours */
 .far { fill: var(--far); }
@@ -182,6 +187,8 @@ body {
 .trunk { fill: var(--trunk); }
 .leaf { fill: var(--leaf); }
 .leaf-hi { fill: var(--leaf-hi); }
+.crown { fill: var(--crown); }
+.crown-hi { fill: var(--crown-hi); }
 .pine { fill: var(--pine); }
 .pine-dark { fill: var(--pine-dark); }
 .bush { fill: var(--bush); }
@@ -190,10 +197,8 @@ body {
 .rail { fill: none; stroke: var(--fence); stroke-width: 2.6; stroke-linecap: round; }
 .flower { fill: var(--flower); }
 .box { fill: var(--box); }
-.lit-lamp { fill: #ffd98c; }
 
 /* window light: each window has its own switch-on point (see LAMPS in scene.js) */
-.l0 { opacity: var(--l0); }
 .l1 { opacity: var(--l1); }
 .l1b { opacity: var(--l1b); }
 .l2 { opacity: var(--l2); }
@@ -219,15 +224,98 @@ body {
   100% { opacity: 0; transform: translate(30px, -100px) scale(2.7); }
 }
 
-/* the cat only comes out at night (and on the 404 page) */
-.cat-g { opacity: var(--cat); }
-.lost .cat-g { opacity: 1; }
-.cat { fill: #16121e; }
-.tail { fill: none; stroke: #16121e; stroke-width: 3.4; stroke-linecap: round; transform-origin: 359px 404px; animation: swish 3.8s ease-in-out infinite; }
-.cat-eye { fill: #ffd75e; }
-.eyes { transform-origin: 350px 379.6px; animation: blink 6s infinite; }
-@keyframes swish { 0%, 100% { rotate: 0deg; } 50% { rotate: -20deg; } }
-@keyframes blink { 0%, 93%, 100% { scale: 1 1; } 95% { scale: 1 .1; } }
+/* the porch light: the lantern is always lit; its halo is gentle by day, and after dark it throws a
+   pool of light on the porch and path, where a few moths circle it */
+.lantern-halo { opacity: var(--lantern); }
+.pool { opacity: var(--porch); }
+.moths { opacity: var(--porch); }
+.mo { transform-origin: 327px 643px; scale: 1 .6; }
+.moth { transform-origin: 327px 643px; animation: orbit 2.8s linear infinite; }
+.m1 { animation-duration: 3.9s; animation-direction: reverse; }
+.m2 { animation-duration: 2.3s; animation-delay: -1.2s; }
+.moth path { fill: #f3ead6; transform-box: fill-box; transform-origin: center; animation: flap .15s ease-in-out infinite alternate; }
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes flap { to { scale: 1 .3; } }
+
+/* seasons and holidays (scene.js sets the data-* switches on <html>) */
+.blossom, .xmas, .pumpkin-g, .snowcap, .moths { display: none; }
+[data-season="spring"] .blossom, [data-lights="1"] .xmas, [data-pumpkin="1"] .pumpkin-g,
+[data-weather="snow"] .snowcap, [data-moths="1"] .moths { display: inline; }
+.blossom, .snowcap, .xmas use { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bloom { stroke: var(--bloom); }
+.bloom-hi { stroke: var(--bloom-hi); }
+.snowcap { stroke: var(--snow); }
+.snow-band { stroke-width: 4.4; }
+.snow-lumps { stroke-width: 5.4; }
+.snow-thin { stroke-width: 2.4; }
+.pumpkin { fill: var(--pumpkin); }
+.pumpkin-dark { fill: var(--pumpkin-dark); }
+.stem { fill: var(--stem); }
+.carve { fill: var(--carve); }
+.jack-lit { fill: #ffcf5c; opacity: var(--jack); }
+.jack-glow { opacity: var(--jack); }
+.wire { fill: none; stroke: var(--iron); stroke-width: .9; }
+.bulbs use { stroke-width: 3.3; }
+.br { stroke: color-mix(in oklab, var(--bulb-r), #ff6d5e calc(var(--xmas) * 100%)); }
+.by { stroke: color-mix(in oklab, var(--bulb-y), #ffd862 calc(var(--xmas) * 100%)); }
+.bg { stroke: color-mix(in oklab, var(--bulb-g), #70e292 calc(var(--xmas) * 100%)); }
+.bb { stroke: color-mix(in oklab, var(--bulb-b), #74b4ff calc(var(--xmas) * 100%)); }
+.xmas-glow { opacity: var(--xmas); }
+.xmas-glow use { stroke-width: 8.5; }
+.hr { stroke: #ff6d5e; }
+.hy { stroke: #ffd862; animation: glint 3.1s ease-in-out infinite; }
+.hg { stroke: #70e292; }
+.hb { stroke: #74b4ff; animation: glint 3.1s ease-in-out -1.55s infinite; }
+@keyframes glint { 50% { opacity: .45; } }
+
+/* particles, added by scene.js: drizzle and snow fade out behind the text */
+.fx, .fx-land { position: absolute; pointer-events: none; }
+.fx { inset: 0; overflow: hidden; }
+.fx-land { left: 50%; bottom: 0; width: calc(var(--s) * 700); height: calc(var(--s) * 900); translate: -50% 0; }
+.fx-rain, .fx-snow {
+  -webkit-mask-image: linear-gradient(rgb(0 0 0 / .2), rgb(0 0 0 / .2) var(--txt-b, 35%), #000 calc(var(--txt-b, 35%) + 16vh));
+  mask-image: linear-gradient(rgb(0 0 0 / .2), rgb(0 0 0 / .2) var(--txt-b, 35%), #000 calc(var(--txt-b, 35%) + 16vh));
+}
+.fx-rain i { position: absolute; top: -10%; width: 1.3px; height: var(--len); border-radius: 1px; background: linear-gradient(rgb(255 255 255 / 0), var(--rain)); rotate: 9deg; animation: rain linear infinite; }
+@keyframes rain { to { translate: -19vh 120vh; } }
+.fx-snow b { position: absolute; top: -3%; animation: snow linear infinite; }
+.fx-snow i { display: block; width: var(--r); height: var(--r); border-radius: 50%; background: #fbfdff; box-shadow: 0 0 3px rgb(255 255 255 / .55); animation: sway ease-in-out infinite alternate; }
+@keyframes snow { to { translate: 0 106vh; } }
+@keyframes sway { from { translate: -14px 0; } to { translate: 14px 0; } }
+.fx-petals b, .fx-leaves b { position: absolute; width: calc(var(--s) * var(--sz)); height: calc(var(--s) * var(--sz) * .62); animation: drift linear infinite; }
+.fx-petals i, .fx-leaves i { display: block; width: 100%; height: 100%; border-radius: 80% 0; animation: flutter ease-in-out infinite alternate; }
+.fx-petals i { background: var(--bloom); }
+.fx-petals .c1 { background: var(--bloom-hi); }
+.fx-leaves i { background: var(--crown); }
+.fx-leaves .c1 { background: var(--crown-hi); }
+.fx-leaves .c2 { background: color-mix(in oklab, var(--crown), #7a1d0c 35%); }
+@keyframes drift {
+  0% { translate: 0 0; opacity: 0; }
+  8%, 86% { opacity: 1; }
+  100% { translate: calc(var(--dx) * var(--s)) calc(var(--dy) * var(--s)); opacity: 0; }
+}
+@keyframes flutter { from { rotate: -35deg; } to { rotate: 55deg; scale: .65 1; } }
+.fx-fireflies { opacity: var(--ff); }
+.fx-fireflies b { position: absolute; width: calc(var(--s) * 3.4); height: calc(var(--s) * 3.4); animation: wander ease-in-out infinite alternate; }
+.fx-fireflies i { display: block; width: 100%; height: 100%; border-radius: 50%; background: #f6ffad; box-shadow: 0 0 calc(var(--s) * 5) calc(var(--s) * 2.2) rgb(222 255 120 / .5); animation: glim ease-in-out infinite; }
+@keyframes wander {
+  50% { translate: calc(var(--wx) * var(--s)) calc(var(--wy) * var(--s)); }
+  100% { translate: calc(var(--wx2) * var(--s)) calc(var(--wy2) * var(--s)); }
+}
+@keyframes glim { 0%, 100% { opacity: .12; } 45%, 60% { opacity: 1; } }
+.fx-fireworks { opacity: var(--fw); }
+.burst { position: absolute; width: 0; height: 0; animation: droop var(--dur) linear var(--delay) infinite; }
+.burst::before { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); opacity: 0; animation: flash var(--dur) ease-out var(--delay) infinite; }
+.burst b { position: absolute; left: 0; top: -1px; width: var(--r); height: 2px; transform-origin: 0 50%; }
+.burst i { position: absolute; right: 0; top: 0; width: 36%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--c)); box-shadow: 0 0 5px var(--c); opacity: 0; animation: spark var(--dur) cubic-bezier(.12, .7, .3, 1) var(--delay) infinite; }
+@keyframes spark {
+  0%, 3% { translate: calc(var(--r) * -1) 0; opacity: 0; }
+  6% { opacity: 1; }
+  44% { opacity: .85; }
+  64%, 100% { translate: 0 0; opacity: 0; }
+}
+@keyframes droop { 0%, 6% { translate: 0 0; } 64%, 100% { translate: 0 calc(var(--r) * .2); } }
+@keyframes flash { 0%, 3% { opacity: 0; scale: .4; } 7% { opacity: .95; scale: 1.5; } 24%, 100% { opacity: 0; scale: 2.2; } }
 
 /* ---------- text ---------- */
 .hero {
@@ -274,6 +362,18 @@ body {
   text-shadow: 0 1px .6em var(--halo);
   transition: color .6s;
 }
+.when { /* the time (and date) at the house, quiet under the tagline */
+  margin: .9em 0 0;
+  font-size: clamp(.875rem, .72rem + .22vw + .4svh, 1.35rem);
+  font-weight: 500;
+  letter-spacing: .03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-shadow: 0 1px .5em var(--halo);
+  text-wrap: balance;
+  transition: color .6s;
+}
+.when time, .when-date { white-space: nowrap; } /* on a very narrow screen, wrap at the dot only */
 
 /* 404 */
 .kicker { margin: 0 0 .6rem; font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-shadow: 0 1px .5em var(--halo); }
@@ -393,7 +493,8 @@ body {
 /* ---------- preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
-  .meteor, .orb::before { display: none; }
+  .meteor, .orb::before, .fx-petals, .fx-leaves { display: none; }
+  .fx-rain { opacity: .45; } /* still streaks: a quiet, static rain */
 }
 @media (forced-colors: active) {
   .scene, .orb { display: none; }
